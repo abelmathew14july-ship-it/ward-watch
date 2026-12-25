@@ -1,0 +1,15 @@
+name: Task
+description: A unit of work from the tasks folder
+labels: [task]
+body:
+  - type: input
+    id: task_file
+    attributes:
+      label: Task file
+      placeholder: tasks/TASK-05-sensor-integration.md
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes

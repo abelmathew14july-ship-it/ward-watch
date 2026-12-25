@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "note": "Ward Watch skill lock. Written by hand for this starter repository. Replace with the output of your skills tool if it generates its own format.",
+  "skills": {
+    "ui-ux-pro-max": {
+      "source": "third-party",
+      "status": "not-installed",
+      "path": ".agents/skills/ui-ux-pro-max"
+    },
+    "supabase": {
+      "source": "third-party",
+      "status": "not-installed",
+      "path": ".agents/skills/supabase"
+    },
+    "vercel-react-best-practices": {
+      "source": "third-party",
+      "status": "not-installed",
+      "path": ".agents/skills/vercel-react-best-practices"
+    },
+    "security-review": {
+      "source": "project",
+      "status": "included",
+      "path": ".agents/skills/security-review"
+    },
+    "testing": {
+      "source": "project",
+      "status": "included",
+      "path": ".agents/skills/testing"
+    },
+    "embedded-systems": {
+      "source": "project",
+      "status": "included",
+      "path": ".agents/skills/embedded-systems"
+    },
+    "esp32-firmware": {
+      "source": "project",
+      "status": "included",
+      "path": ".agents/skills/esp32-firmware"
+    },
+    "lora-communication": {
+      "source": "project",
+      "status": "included",
+      "path": ".agents/skills/lora-communication"
+    },
+    "hardware-validation": {
+      "source": "project",
+      "status": "included",
+      "path": ".agents/skills/hardware-validation"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  secrets-scan:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  task-format:
+    name: Task files have required sections
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check task files
+        run: |
+          fail=0
+          for f in tasks/TASK-*.md; do
+            for h in "## Objective" "## Scope" "## Requirements" "## Dependencies" "## Required skills" "## Implementation guidance" "## Acceptance criteria" "## Testing requirements" "## Expected deliverables"; do
+              if ! grep -q "^$h" "$f"; then echo "$f is missing: $h"; fail=1; fi
+            done
+          done
+          exit $fail
+
+  app-checks:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('package.json') != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build

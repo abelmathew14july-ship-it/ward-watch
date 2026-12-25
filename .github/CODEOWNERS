@@ -1,0 +1,6 @@
+# Replace with the maintainer's GitHub username
+*                    @YOUR-GITHUB-USERNAME
+/firmware/           @YOUR-GITHUB-USERNAME
+/supabase/           @YOUR-GITHUB-USERNAME
+/docs/PRD.md         @YOUR-GITHUB-USERNAME
+/.github/            @YOUR-GITHUB-USERNAME
