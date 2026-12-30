@@ -11,6 +11,10 @@ Configure these environment variables in Vercel:
 - `SUPABASE_URL` only if the deployment needs a separate server-only URL
 
 Configure the Supabase Google provider callback URL after the Vercel project domain is known.
+Set `NEXT_PUBLIC_SITE_URL=https://your-project.vercel.app` and add both:
+
+- `https://your-project.vercel.app/auth/callback`
+- the Supabase OAuth callback URL shown by the Google provider settings
 
 ## Preview checks
 For every pull request, confirm:

@@ -18,7 +18,9 @@ Never commit `.env.local` or the service-role key. The admin client imports `ser
 ## Supabase Google provider
 1. Create an OAuth client in Google Cloud.
 2. In Supabase Auth provider settings, enable Google and add the Google client ID and secret.
-3. Add `http://localhost:3000/auth/callback` and the deployed `/auth/callback` URL to the allowed redirect URLs as appropriate.
+3. Copy the Supabase **Callback URL (for OAuth)** shown in the Google provider settings into the Google OAuth client's Authorized redirect URIs.
+4. Add `http://localhost:3000/auth/callback` and each deployed `/auth/callback` URL to Supabase Authentication > URL Configuration > Redirect URLs.
+5. Set `NEXT_PUBLIC_SITE_URL` to the canonical app origin, such as `http://localhost:3000` or `https://your-project.vercel.app`.
 
 Password sign-in remains disabled.
 

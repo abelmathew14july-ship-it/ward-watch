@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   getSignInRedirect,
   isProtectedRoute,
+  getSafeDashboardRoute,
 } from '@/lib/auth/route-protection';
 
 describe('route protection', () => {
@@ -17,5 +18,11 @@ describe('route protection', () => {
 
   it('creates a safe sign-in redirect', () => {
     expect(getSignInRedirect('/alerts')).toBe('/sign-in?next=%2Falerts');
+  });
+
+  it('rejects external and malformed post-login destinations', () => {
+    expect(getSafeDashboardRoute('https://example.com')).toBe('/dashboard');
+    expect(getSafeDashboardRoute('//example.com')).toBe('/dashboard');
+    expect(getSafeDashboardRoute('/alerts')).toBe('/alerts');
   });
 });
