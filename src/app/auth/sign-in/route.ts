@@ -22,11 +22,15 @@ export async function POST(request: Request) {
     });
 
     if (error || !data.url) {
-      return NextResponse.redirect(new URL('/sign-in?error=auth', request.url));
+      return NextResponse.redirect(new URL('/sign-in?error=auth', request.url), {
+        status: 303,
+      });
     }
 
-    return NextResponse.redirect(data.url);
+    return NextResponse.redirect(data.url, { status: 303 });
   } catch {
-    return NextResponse.redirect(new URL('/sign-in?error=auth', request.url));
+    return NextResponse.redirect(new URL('/sign-in?error=auth', request.url), {
+      status: 303,
+    });
   }
 }
