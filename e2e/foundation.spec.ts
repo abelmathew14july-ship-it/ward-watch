@@ -6,6 +6,14 @@ test('unauthenticated dashboard route redirects to sign-in', async ({ page }) =>
   await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
 });
 
+test('unauthenticated hazard routes redirect to sign-in', async ({ page }) => {
+  for (const route of ['/flood-dam', '/landslide-guide']) {
+    await page.goto(route);
+    await expect(page).toHaveURL(/\/sign-in(?:\?next=.*)?$/);
+    await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+  }
+});
+
 test('sign-in page offers Google only', async ({ page }) => {
   await page.goto('/sign-in');
   await expect(page.getByRole('button', { name: 'Continue with Google' })).toBeVisible();
