@@ -9,6 +9,8 @@ describe('route protection', () => {
   it('protects dashboard routes and nested paths', () => {
     expect(isProtectedRoute('/dashboard')).toBe(true);
     expect(isProtectedRoute('/stations/123')).toBe(true);
+    expect(isProtectedRoute('/flood-dam')).toBe(true);
+    expect(isProtectedRoute('/landslide-guide')).toBe(true);
   });
 
   it('allows public routes', () => {

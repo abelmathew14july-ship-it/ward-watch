@@ -16,7 +16,7 @@ export function Button({
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <section className={`rounded-xl border border-[var(--border)] bg-white p-4 shadow-sm ${className}`}>
+    <section className={`min-w-0 rounded-xl border border-[var(--border)] bg-white p-4 shadow-sm ${className}`}>
       {children}
     </section>
   );

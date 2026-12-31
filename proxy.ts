@@ -43,6 +43,8 @@ export const config = {
   matcher: [
     '/dashboard/:path*',
     '/live-monitoring/:path*',
+    '/flood-dam/:path*',
+    '/landslide-guide/:path*',
     '/map/:path*',
     '/wards/:path*',
     '/stations/:path*',

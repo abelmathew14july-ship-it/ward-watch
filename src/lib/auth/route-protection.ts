@@ -1,6 +1,8 @@
 export const protectedRoutes = [
   '/dashboard',
   '/live-monitoring',
+  '/flood-dam',
+  '/landslide-guide',
   '/map',
   '/wards',
   '/stations',
@@ -11,9 +13,7 @@ export const protectedRoutes = [
 ];
 
 export function isProtectedRoute(pathname: string) {
-  return protectedRoutes.some(
-    (route) => pathname === route || pathname.startsWith(`${route}/`),
-  );
+  return protectedRoutes.some((route) => pathname === route || pathname.startsWith(`${route}/`));
 }
 
 export function getSignInRedirect(pathname: string) {
