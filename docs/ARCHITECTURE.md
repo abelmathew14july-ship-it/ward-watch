@@ -26,6 +26,20 @@ tests/      unit, integration, hardware
 docs/       documentation
 ```
 
+## Task 1 web structure
+```
+src/app/
+  (dashboard)/       authenticated dashboard shell and placeholder routes
+  auth/              Supabase OAuth callback and sign-out routes
+  sign-in/           Google-only sign-in page
+  unauthorized/      permission-denied page
+src/components/      dashboard shell and reusable UI states
+src/lib/auth/        route-protection helpers
+src/lib/supabase/    browser, server-side SSR and server-only admin clients
+tests/               Vitest and React Testing Library setup
+e2e/                 Playwright browser tests
+```
+
 ## Fixed constraints (PRD 6.4)
 - Supabase is the only backend platform. Vercel hosts the web app.
 - Devices never need the cloud for local safety operation.
