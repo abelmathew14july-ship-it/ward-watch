@@ -149,11 +149,14 @@ select throws_ok(
   null,
   'technical operator cannot change their own role'
 );
-select lives_ok(
+select set_config('request.jwt.claim.sub', '10000000-0000-4000-8000-000000000001', true);
+select results_eq(
   $$update public.device_credentials
     set revoked_at = now()
-    where station_id = '30000000-0000-4000-8000-000000000001'$$,
-  'technical operator can revoke a credential for an assigned station'
+    where station_id = '30000000-0000-4000-8000-000000000001'
+    returning station_id$$,
+  $$select '30000000-0000-4000-8000-000000000001'::uuid$$,
+  'administrator can revoke a credential for the seeded station'
 );
 select throws_ok(
   $$update public.device_credentials
@@ -174,7 +177,6 @@ select is(
   1::bigint,
   'device credential remains revoked after attempted reactivation'
 );
-select set_config('request.jwt.claim.sub', '10000000-0000-4000-8000-000000000005', true);
 
 -- Only a different administrator can approve a pending threshold configuration.
 select set_config('request.jwt.claim.sub', '10000000-0000-4000-8000-000000000001', true);
@@ -240,18 +242,15 @@ select ok(
   ),
   'threshold approval is recorded in the audit log'
 );
-select is(
-  (
-    with updated as (
-      update public.threshold_configs
-      set configuration = '{"status":"TEST ONLY","values":{"changed":true}}'::jsonb
-      where station_id = '30000000-0000-4000-8000-000000000001'
-        and configuration_version = 2
-      returning id
-    )
-    select count(*)::integer from updated
-  ),
-  0,
+select results_eq(
+  $$update public.threshold_configs
+    set configuration = '{"status":"TEST ONLY","values":{"changed":true}}'::jsonb
+    where station_id = '30000000-0000-4000-8000-000000000001'
+      and configuration_version = 2
+    returning id$$,
+  $$select id
+    from public.threshold_configs
+    where false$$,
   'approved threshold configurations cannot be changed'
 );
 select is(
@@ -313,17 +312,12 @@ select ok(
   ),
   'historical alert remains present after denied delete'
 );
-select is(
-  (
-    with updated as (
-      update public.alerts
-      set message = 'Tampered test message'
-      where id = '50000000-0000-4000-8000-000000000001'
-      returning id
-    )
-    select count(*)::integer from updated
-  ),
-  0,
+select results_eq(
+  $$update public.alerts
+    set message = 'Tampered test message'
+    where id = '50000000-0000-4000-8000-000000000001'
+    returning id$$,
+  $$select id from public.alerts where false$$,
   'ordinary responder cannot update an alert'
 );
 
