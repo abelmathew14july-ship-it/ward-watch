@@ -90,6 +90,8 @@ create policy threshold_approval_update on public.threshold_configs for update t
 
 drop policy ack_insert on public.alert_acknowledgements;
 
+revoke delete on public.alerts from authenticated;
+
 create policy ack_insert on public.alert_acknowledgements for insert to authenticated
   with check (
     user_id = auth.uid()
