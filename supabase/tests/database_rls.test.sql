@@ -155,7 +155,6 @@ select lives_ok(
     where station_id = '30000000-0000-4000-8000-000000000001'$$,
   'technical operator can revoke a credential for an assigned station'
 );
-reset role;
 select throws_ok(
   $$update public.device_credentials
     set revoked_at = null
@@ -164,16 +163,18 @@ select throws_ok(
   null,
   'revoked device credential cannot be re-enabled'
 );
-select ok(
-  exists (
-    select 1
+select set_config('request.jwt.claim.sub', '10000000-0000-4000-8000-000000000001', true);
+select is(
+  (
+    select count(*)
     from public.device_credentials
     where station_id = '30000000-0000-4000-8000-000000000001'
       and revoked_at is not null
   ),
+  1::bigint,
   'device credential remains revoked after attempted reactivation'
 );
-set local role authenticated;
+select set_config('request.jwt.claim.sub', '10000000-0000-4000-8000-000000000005', true);
 
 -- Only a different administrator can approve a pending threshold configuration.
 select set_config('request.jwt.claim.sub', '10000000-0000-4000-8000-000000000001', true);

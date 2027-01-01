@@ -88,6 +88,8 @@ create policy threshold_approval_update on public.threshold_configs for update t
     and public.is_administrator()
   );
 
+grant update on public.threshold_configs to authenticated;
+
 drop policy ack_insert on public.alert_acknowledgements;
 
 revoke delete on public.alerts from authenticated;
